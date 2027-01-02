@@ -1,0 +1,41 @@
+{
+  "id": "example-presentation",
+  "title": "How a change reaches users",
+  "rootDiagramId": "root",
+  "createdAt": 1765800000000,
+  "updatedAt": 1765800000000,
+  "presentation": { "style": "reveal", "notes": "bar" },
+  "diagrams": {
+    "root": {
+      "id": "root",
+      "title": "How a change reaches users",
+      "presentOrder": ["plan", "build", ["test", "ship"]],
+      "nodes": [
+        { "id": "title", "type": "text", "label": "How a change reaches users", "fontSize": 22, "bold": true, "presentSkip": true },
+        { "id": "plan", "type": "rect", "label": "Plan", "notes": "Every change starts as a ticket with a goal everyone can check at the end." },
+        { "id": "build", "type": "rect", "label": "Build", "childDiagramId": "build-d", "notes": "Building is three steps of its own; let's look inside." },
+        { "id": "test", "type": "rect", "label": "Test", "notes": "The full suite runs on every merge. Nothing ships red." },
+        { "id": "ship", "type": "circle", "label": "Ship", "notes": "A tag deploys to production; staging has run the same build already." }
+      ],
+      "edges": [
+        { "id": "e1", "from": { "nodeId": "plan" }, "to": { "nodeId": "build" } },
+        { "id": "e2", "from": { "nodeId": "build" }, "to": { "nodeId": "test" } },
+        { "id": "e3", "from": { "nodeId": "test" }, "to": { "nodeId": "ship" } }
+      ]
+    },
+    "build-d": {
+      "id": "build-d",
+      "title": "Build",
+      "parentNodeId": "build",
+      "nodes": [
+        { "id": "branch", "type": "rect", "label": "Branch", "notes": "One branch per ticket, named after it." },
+        { "id": "review", "type": "rect", "label": "Code + review", "notes": "A second person reads every change before it lands." },
+        { "id": "merge", "type": "rect", "label": "Merge", "notes": "Merging is what hands the change to the test step." }
+      ],
+      "edges": [
+        { "id": "b1", "from": { "nodeId": "branch" }, "to": { "nodeId": "review" } },
+        { "id": "b2", "from": { "nodeId": "review" }, "to": { "nodeId": "merge" } }
+      ]
+    }
+  }
+}
